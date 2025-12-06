@@ -1,41 +1,54 @@
 @import "tailwindcss";
 
-
 @theme {
   --font-sans: 'Inter', sans-serif;
 
-  /* The "Liquid Light" Palette */
-  --color-void-950: #f8fafc;
-  /* Slate-50 */
-  --color-void-900: #f1f5f9;
-  /* Slate-100 */
+  /* LIQUID LIGHT PALETTE */
+  --color-canvas: #ffffff;
+  --color-surface: rgba(255, 255, 255, 0.6);
+  --color-surface-highlight: rgba(255, 255, 255, 0.9);
+  --color-border: rgba(0, 0, 0, 0.06);
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #666666;
 
-  /* The "Glass" Variables - Tweaked for Light Mode */
-  --glass-border: rgba(0, 0, 0, 0.06);
-  --glass-surface: rgba(255, 255, 255, 0.6);
-  --glass-highlight: rgba(255, 255, 255, 0.8);
+  /* ACCENTS */
+  --color-brand: #007AFF;
+  /* System Blue */
+  --color-brand-glow: rgba(0, 122, 255, 0.15);
 
-  /* Solid Colors for Text */
-  --color-text-primary: #0f172a;
-  /* Slate-900 */
-  --color-text-secondary: #64748b;
-  /* Slate-500 */
-  --color-text-tertiary: #94a3b8;
-  /* Slate-400 */
-
-  /* Animations */
-  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+  /* PHYSICS */
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.flux-panel {
-  @apply rounded-xl border border-[var(--glass-border)] bg-[var(--glass-surface)] backdrop-blur-md;
-  box-shadow: 0 0 0 1px var(--glass-highlight) inset;
+body {
+  background-color: #f2f2f7;
+  /* iOS Light Gray Background */
+  background-image:
+    radial-gradient(at 0% 0%, rgba(255, 160, 122, 0.1) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(100, 149, 237, 0.1) 0px, transparent 50%);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
 }
 
-.flux-input {
-  @apply bg-transparent border-b border-[var(--glass-border)] px-2 py-1 outline-none transition-colors;
+/* The Glass Card Standard */
+.flux-card {
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.02),
+    0 10px 15px -3px rgba(0, 0, 0, 0.04),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  border-radius: 1.5rem;
 }
 
-.flux-input:focus {
-  @apply border-blue-500;
+.flux-input-container {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(24px);
+  box-shadow:
+    0 20px 40px -8px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.03);
+  border-radius: 9999px;
 }
